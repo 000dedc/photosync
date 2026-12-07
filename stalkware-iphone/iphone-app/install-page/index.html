@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installer PhotoSync</title>
+<style>
+  body{font-family:-apple-system,system-ui,sans-serif;background:#0b0b0f;color:#eee;
+       margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .card{max-width:340px;padding:28px;text-align:center}
+  h1{font-size:24px;margin:0 0 6px}
+  p{color:#9aa;font-size:14px;line-height:1.5}
+  a.btn{display:block;margin:22px 0 10px;padding:15px;border-radius:14px;
+        background:#0a84ff;color:#fff;text-decoration:none;font-weight:600;font-size:17px}
+  a.btn:active{background:#0060df}
+  .hint{font-size:12px;color:#667}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>PhotoSync</h1>
+    <p>Sauvegarde de la photothèque vers le serveur.</p>
+    <a class="btn"
+       href="itms-services://?action=download-manifest&url=https://TON-DOMAINE/manifest.plist">
+       Installer PhotoSync
+    </a>
+    <p class="hint">
+      Après l'installation : Réglages &gt; Général &gt; VPN et gestion de l'appareil &gt;
+      fais confiance au certificat. Puis ouvre l'app et autorise les photos.
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+paramiko>=3.4.0
+pyicloud>=2024.10.0

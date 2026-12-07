@@ -1,0 +1,25 @@
+name: build-ipa
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Build unsigned ipa
+        run: |
+          if [ -d iphone-app ]; then cd iphone-app; fi
+          chmod +x build-ipa.sh
+          ./build-ipa.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoSync-ipa
+          path: '**/PhotoSync.ipa'
