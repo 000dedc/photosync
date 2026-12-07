@@ -1,0 +1,27 @@
+name: build-ipa
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Build unsigned ipa
+        run: |
+          script="$(find . -name build-ipa.sh -not -path '*/build/*' | head -n 1)"
+          echo "script: $script"
+          chmod +x "$script"
+          bash "$script"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoSync-ipa
+          path: '**/PhotoSync.ipa'
+          if-no-files-found: error
